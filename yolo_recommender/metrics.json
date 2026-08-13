@@ -1,0 +1,23 @@
+{
+  "test_accuracy": 1.0,
+  "train_samples": 1536,
+  "test_samples": 384,
+  "labels": [
+    "YOLO-Face",
+    "YOLO-NAS",
+    "YOLO-OBB",
+    "YOLO-Pose",
+    "YOLO-SEG",
+    "YOLO-World",
+    "YOLO11",
+    "YOLO26",
+    "YOLOX",
+    "YOLOv10",
+    "YOLOv5",
+    "YOLOv6",
+    "YOLOv7",
+    "YOLOv8",
+    "YOLOv8-Lite",
+    "YOLOv9"
+  ]
+}
