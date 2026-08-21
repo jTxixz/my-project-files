@@ -1,0 +1,30 @@
+{
+  "type": "module",
+  "dependencies": {
+    "bootstrap": "^5.3.8",
+    "bulid": "^1.0.0",
+    "express": "^5.2.1",
+    "nodemon": "^3.1.14",
+    "picocolors": "^1.1.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.3",
+    "tailwindcss": "^4.3.3",
+    "vite": "^8.2.1",
+    "@types/bun": "latest"
+  },
+  "scripts": {
+    "dev": "vite"
+  },
+  "name": "web",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "private": true,
+  "peerDependencies": {
+    "typescript": "^5.9.3"
+  }
+}

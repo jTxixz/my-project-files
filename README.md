@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # 🚨 Khu Nyi Kal Sal (ကူညီကယ်ဆယ်)
 
 Khu Nyi Kal Sal is a comprehensive, real-time emergency dispatch and GPS radar application designed to rapidly connect individuals in distress with nearby rescue organizations and volunteers. Built with speed, reliability, and accessibility in mind, it provides live tracking, instant SOS dispatching, and full bilingual support (English & Myanmar).
@@ -102,3 +103,6 @@ This project is licensed under the MIT License. See the `LICENSE` file for detai
 
 ## Developer Group
 CognitionX
+=======
+# just-another-python-file
+>>>>>>> e06b8d8 (Initial commit)
