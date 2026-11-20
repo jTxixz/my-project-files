@@ -1,0 +1,6 @@
+{
+  "discord.enabled": true,
+  "cmake.cmakePath": "/opt/homebrew/bin/cmake",
+  "cmake.sourceDirectory": "/Users/jonathan/Desktop/work/KhuNyiKalSal/mobile/linux",
+  "todo-tree.ripgrep": "/opt/homebrew/bin/rg"
+}
