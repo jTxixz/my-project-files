@@ -1,6 +1,7 @@
 """World Housing Price predictor — local desktop project."""
 from __future__ import annotations
 
+import importlib.util
 import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
 from pathlib import Path
@@ -18,7 +19,14 @@ from sklearn.model_selection import train_test_split
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder
 
-from locations import FALLBACK_CITY, LOCATIONS, all_country_names, locations_for
+_locations_path = Path(__file__).with_name("locations 2.py")
+_locations_spec = importlib.util.spec_from_file_location("locations", _locations_path)
+_locations = importlib.util.module_from_spec(_locations_spec)
+_locations_spec.loader.exec_module(_locations)
+FALLBACK_CITY = _locations.FALLBACK_CITY
+LOCATIONS = _locations.LOCATIONS
+all_country_names = _locations.all_country_names
+locations_for = _locations.locations_for
 
 FEATURES = ["country", "region", "city", "area_sqm", "bedrooms", "bathrooms", "age_years", "property_type", "parking"]
 COUNTRIES = all_country_names()

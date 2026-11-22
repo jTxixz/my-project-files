@@ -1,0 +1,2 @@
+First step: kotlinc test.kt -include-runtime -d test.jar
+Second step: java -jar test.jar

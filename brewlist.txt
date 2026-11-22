@@ -1,0 +1,51 @@
+==> Formulae
+abseil                  jpeg-turbo              libyaml                 protobuf
+ada-url                 jpeg-xl                 little-cms2             pycparser
+aircrack-ng             jq                      lld@22                  python@3.15
+aom                     json-c                  llhttp                  readline
+asciiquarium            kotlin                  llvm                    ripgrep
+brotli                  kotlin-language-server  llvm@22                 rubberband
+bun                     lame                    lpeg                    ruby
+c-ares                  lazygit                 lua                     ruff
+ca-certificates         libarchive              lua-language-server     rust
+cairo                   libass                  luajit                  rust-analyzer
+certifi                 libavif                 luarocks                sdl2-compat
+cffi                    libb2                   luv                     sdl3
+chafa                   libbluray               lz4                     shaderc
+coreutils               libcaca                 lzo                     simdjson
+cryptography            libdatrie               macchina                simdutf
+curl                    libdeflate              magic-wormhole          sl
+dav1d                   libffi                  merve                   sqlite
+deno                    libgit2                 molten-vk               starship
+docker                  libmpc                  mongodb-community       svt-av1
+fastfetch               libnghttp2              mongodb-database-tools  tetris
+ffmpeg                  libnghttp3              mongosh                 toilet
+flac                    libngtcp2               mpdecimal               tree-sitter
+fmt                     libogg                  mpfr                    tree-sitter-cli
+fontconfig              libplacebo              mpg123                  uchardet
+freetype                libpng                  mpv                     unibilium
+fribidi                 libpsl                  mujs                    utf8proc
+fzf                     librsvg                 mysql                   uv
+gcc                     libsamplerate           nbytes                  uvwasi
+gdk-pixbuf              libsndfile              ncurses                 vapoursynth
+gettext                 libsodium               neovim                  viu
+gh                      libssh2                 node                    vulkan-headers
+giflib                  libthai                 oniguruma               vulkan-loader
+git                     libtiff                 openexr                 webp
+glib                    libudfread              openjdk                 x264
+gmp                     libunibreak             openjdk@21              x265
+go                      libunistring            openjph                 xorgproto
+gopls                   libuv                   openssl@3               xz
+graphite2               libvmaf                 openssl@4               yt-dlp
+harfbuzz                libvorbis               opus                    yyjson
+hdrhistogram_c          libvpx                  pango                   z3
+highway                 libx11                  pcre2                   zig
+icu4c@78                libxau                  pipx                    zimg
+icu4c@79                libxcb                  pixman                  zlib-ng-compat
+imath                   libxdmcp                pkgconf                 zls
+imlib2                  libxext                 portaudio               zstd
+isl                     libxrender              powerlevel10k
+
+==> Casks
+antigravity             flutter                 purge
+copilot-cli             font-3270-nerd-font     wave

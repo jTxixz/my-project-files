@@ -4,17 +4,17 @@
     "type": "split",
     "children": [
       {
-        "id": "c6014cda42e46679",
+        "id": "4831f76213de3131",
         "type": "tabs",
         "children": [
           {
-            "id": "09fe697e24d8dfe6",
+            "id": "3fd1a30710fdf485",
             "type": "leaf",
             "state": {
-              "type": "empty",
+              "type": "graph",
               "state": {},
-              "icon": "lucide-file",
-              "title": "New tab"
+              "icon": "lucide-git-fork",
+              "title": "Graph view"
             }
           }
         ]
@@ -181,6 +181,13 @@
       "bases:Create new base": false
     }
   },
-  "active": "09fe697e24d8dfe6",
-  "lastOpenFiles": []
+  "active": "3fd1a30710fdf485",
+  "lastOpenFiles": [
+    "system_specification.local 2.md",
+    "social-app-az-class-project/public/icons.svg",
+    "social-app-az-class-project/public/favicon.svg",
+    "Untitled.md",
+    "web-3/main.html",
+    "web-3"
+  ]
 }
