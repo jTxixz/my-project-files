@@ -1,14 +1,20 @@
 #include <stdio.h>
 
 int main() {
-    //high score and hight-score cant be used as variable names
-    //because they contain special characters
+    //receive total seconds and convert to hours, minutes, remaining seconds
+    int seconds, hours, minutes, remaining;
 
+    printf("enter total seconds:  ");
+    scanf("%d", &seconds);
 
-    int high_score = 100;
-    int max_high_score = 150;
-    printf("%d",high_score);
-    printf("%d",max_high_score);
+    //convert
+    hours = seconds / 3600;
+    minutes = (seconds % 3600) / 60;
+    remaining = seconds % 60;
+
+    //display result
+    printf("%d seconds = %d hours, %d minutes, %d seconds\n",
+           seconds, hours, minutes, remaining);
+
     return 0;
 }
-

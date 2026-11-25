@@ -1,21 +1,29 @@
 #include <stdio.h>
 
 int main() {
-    int continue_flag = 3;
-    int doing = 6;
-    int var1 = 9;
-    int v2_name = 12;
-    int _start = 15;
-    int _end_ = 18;
+    //receive five subject marks, calculate total, average, percentage
+    //each subject out of 100
+    int m1, m2, m3, m4, m5;
+    int total = 0;
+    float average, percentage;
+    int i;
 
-    printf("%d\n", continue_flag);
-    printf("%d\n", doing);
-    printf("%d\n", var1);
-    printf("%d\n", v2_name);
-    printf("%d\n", _start);
-    printf("%d\n", _end_);
+    //! ask for the five subjects marks separtly 
+    //! no looping or if or else!!
+    //! no indexing!!
+
+    printf("enter marks for subject 1, 2, 3, 4, 5: ");
+    scanf("%d %d %d %d %d", &m1,&m2,&m3,&m4,&m5);
+
+    //sum all marks!
+    total = m1 + m2 + m3 + m4+ m5;
+
+    average = total / 5.0;
+
+    //! calculate percentage = total / 500 * 100
+    percentage = (total / 500.0)*100;   //since each subject is out of 100
+
+    printf("total marks: %d\naverage marks: %.2f\npercentage: %.2f%%\n", total, average, percentage);
 
     return 0;
-
-    //! expected output: 3,6,9,12,15,18
 }

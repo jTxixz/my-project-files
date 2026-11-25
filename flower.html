@@ -1,0 +1,1030 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"
+    />
+    <meta name="theme-color" content="#171b25" />
+    <title>For you — an ASCII bouquet</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --ink: #f5e8ed;
+        --muted: #8d8994;
+        --pink: #ff8eaf;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        overflow: hidden;
+        background: #171b25;
+      }
+      body {
+        font-family: Menlo, Monaco, "SFMono-Regular", Consolas, monospace;
+        color: var(--ink);
+        user-select: none;
+        -webkit-user-select: none;
+      }
+      .stage {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        height: 100dvh;
+        overflow: hidden;
+        background:
+          radial-gradient(
+            ellipse at 50% 48%,
+            rgba(76, 52, 83, 0.28) 0,
+            rgba(42, 42, 61, 0.16) 34%,
+            transparent 67%
+          ),
+          radial-gradient(
+            ellipse at 52% 100%,
+            rgba(42, 70, 67, 0.13),
+            transparent 42%
+          ),
+          #171b25;
+      }
+      .stage:after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: linear-gradient(
+          90deg,
+          rgba(3, 5, 11, 0.12),
+          transparent 20%,
+          transparent 80%,
+          rgba(3, 5, 11, 0.12)
+        );
+        z-index: 1;
+      }
+      canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+        touch-action: none;
+        cursor: grab;
+      }
+      canvas:active {
+        cursor: grabbing;
+      }
+      .chrome {
+        position: absolute;
+        z-index: 2;
+        left: 0;
+        right: 0;
+        top: 0;
+        height: 43px;
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        padding: 0 17px;
+        background: linear-gradient(
+          180deg,
+          rgba(25, 27, 33, 0.94),
+          rgba(25, 27, 33, 0.74)
+        );
+        border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+        box-shadow: 0 1px 16px rgba(0, 0, 0, 0.12);
+      }
+      .lights {
+        display: flex;
+        gap: 9px;
+      }
+      .light {
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        box-shadow:
+          inset 0 1px 2px rgba(255, 255, 255, 0.36),
+          0 0 7px currentColor;
+      }
+      .light:nth-child(1) {
+        background: #f16b65;
+        color: #f16b65;
+      }
+      .light:nth-child(2) {
+        background: #edc55c;
+        color: #edc55c;
+      }
+      .light:nth-child(3) {
+        background: #57c671;
+        color: #57c671;
+      }
+      .window-title {
+        font-size: 11px;
+        color: #b8b3bd;
+        letter-spacing: 0.02em;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .toggle {
+        margin-left: auto;
+        border: 1px solid rgba(235, 204, 215, 0.16);
+        background: rgba(255, 255, 255, 0.045);
+        color: #d9cbd2;
+        border-radius: 20px;
+        padding: 7px 11px;
+        font:
+          10px Menlo,
+          Monaco,
+          monospace;
+        cursor: pointer;
+        transition:
+          background 0.2s,
+          border-color 0.2s,
+          color 0.2s;
+      }
+      .toggle:hover {
+        background: rgba(242, 137, 170, 0.13);
+        border-color: rgba(242, 137, 170, 0.4);
+        color: #fff;
+      }
+      .caption {
+        position: absolute;
+        z-index: 2;
+        left: 0;
+        right: 0;
+        bottom: max(24px, 4.5vh);
+        text-align: center;
+        pointer-events: none;
+        text-shadow: 0 1px 14px #171b25;
+      }
+      .caption-main {
+        color: #f28cac;
+        font-size: clamp(15px, 2vw, 21px);
+        letter-spacing: 0.03em;
+      }
+      .caption-sub {
+        margin-top: 7px;
+        color: rgba(208, 194, 204, 0.48);
+        font-size: 10px;
+        letter-spacing: 0.14em;
+      }
+      .hint {
+        position: absolute;
+        z-index: 2;
+        top: 56px;
+        left: 18px;
+        color: rgba(223, 211, 219, 0.4);
+        font-size: 9px;
+        letter-spacing: 0.1em;
+        pointer-events: none;
+      }
+      @media (max-width: 600px) {
+        .chrome {
+          height: 39px;
+          padding: 0 12px;
+          gap: 10px;
+        }
+        .window-title {
+          font-size: 9px;
+        }
+        .lights {
+          gap: 6px;
+        }
+        .light {
+          width: 9px;
+          height: 9px;
+        }
+        .toggle {
+          font-size: 9px;
+          padding: 6px 9px;
+        }
+        .hint {
+          top: 49px;
+          left: 12px;
+          font-size: 8px;
+        }
+        .caption {
+          bottom: 25px;
+        }
+        .caption-sub {
+          font-size: 9px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="stage" id="stage">
+      <canvas
+        id="art"
+        role="img"
+        aria-label="A slowly rotating bouquet of ASCII roses and lilies"
+      ></canvas>
+      <div class="chrome">
+        <div class="lights" aria-hidden="true">
+          <i class="light"></i><i class="light"></i><i class="light"></i>
+        </div>
+        <div class="window-title" id="windowTitle">
+          bouquet — terminal garden
+        </div>
+        <button
+          class="toggle"
+          id="colorToggle"
+          type="button"
+          aria-label="Switch to monochrome"
+        >
+          ◉ &nbsp;Color
+        </button>
+      </div>
+      <div class="hint">DRAG TO TURN&nbsp; · &nbsp;SCROLL TO ZOOM</div>
+      <div class="caption">
+        <div class="caption-main">for you <span>♥</span></div>
+        <div class="caption-sub">made with love</div>
+      </div>
+    </main>
+    <script>
+      (() => {
+        "use strict";
+
+        // ── Configuration ──────────────────────────────────────────────────────────
+        const CFG = {
+          desktop: { cols: 126, rows: 66 },
+          mobile: { cols: 72, rows: 48 },
+          autoSpeed: 0.115,
+          tilt: 0.25,
+          focal: 5.3,
+          zoom: 1,
+          ramp: " .·:-=+*o#%@",
+          light: [-0.42, 0.72, 0.55],
+          roseCount: 5,
+          lilyCount: 3,
+          heartCount: 17,
+          sparkleCount: 33,
+        };
+        const COLORS = [
+          "#35172d",
+          "#641b35",
+          "#92243c",
+          "#c33150",
+          "#ec4d6b",
+          "#ff7790",
+          "#ffadbd", // roses
+          "#f7eee1",
+          "#e9d8c8",
+          "#d7c2b4",
+          "#ffdda0",
+          "#ffd078",
+          "#d99ad5", // lilies
+          "#176044",
+          "#24734d",
+          "#32875a",
+          "#54a66b",
+          "#86c981", // leaves + stems
+          "#a34268",
+          "#d4648c",
+          "#f39bb4", // ribbon
+          "#e9e2ee",
+          "#b8a4ce",
+          "#ffd8e4", // filler
+        ];
+        const FLOWER_LAYOUT = [
+          { type: "rose", p: [-0.63, 0.57, -0.08], r: 0.88 },
+          { type: "lily", p: [-0.83, 0.37, 0.06], r: 0.84 },
+          { type: "rose", p: [-0.28, 0.88, 0.08], r: 0.9 },
+          { type: "rose", p: [0.22, 0.88, 0.1], r: 0.91 },
+          { type: "lily", p: [-0.02, 0.48, 0.29], r: 0.83 },
+          { type: "rose", p: [0.63, 0.6, -0.04], r: 0.86 },
+          { type: "lily", p: [0.8, 0.37, 0.05], r: 0.83 },
+          { type: "rose", p: [-0.19, 0.49, 0.27], r: 0.71 },
+        ];
+        const ROSE = [0, 1, 2, 3, 4, 5, 6],
+          LILY = [7, 8, 9, 10, 11, 12],
+          GREEN = [13, 14, 15, 16, 17],
+          RIBBON = [18, 19, 20],
+          FILLER = [21, 22, 23];
+        const TAU = Math.PI * 2;
+        const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+        const norm = (x, y, z) => {
+          const m = Math.hypot(x, y, z) || 1;
+          return [x / m, y / m, z / m];
+        };
+        const hexRGB = COLORS.map((c) => [
+          parseInt(c.slice(1, 3), 16),
+          parseInt(c.slice(3, 5), 16),
+          parseInt(c.slice(5, 7), 16),
+        ]);
+
+        const canvas = document.getElementById("art"),
+          ctx = canvas.getContext("2d", { alpha: true });
+        const title = document.getElementById("windowTitle"),
+          colorToggle = document.getElementById("colorToggle");
+        let cols = 126,
+          rows = 66,
+          cellW = 8,
+          cellH = 14,
+          gridLeft = 0,
+          gridTop = 0,
+          fontSize = 12,
+          dpr = 1;
+        let depthBuffer, charBuffer, colorBuffer, paletteCache;
+        let points = [],
+          angle = 0,
+          userYaw = 0,
+          dragging = false,
+          lastX = 0,
+          lastY = 0,
+          lastPinch = 0,
+          zoom = CFG.zoom,
+          mono = false;
+        let lastTime = 0,
+          elapsed = 0;
+        const hearts = [],
+          sparkles = [];
+
+        // Static, deterministic geometry randomness keeps the bouquet coherent.
+        let randomState = 92741;
+        function random() {
+          randomState = (randomState * 1664525 + 1013904223) >>> 0;
+          return randomState / 4294967296;
+        }
+        function point(x, y, z, nx, ny, nz, color, bias = 0) {
+          const n = norm(nx, ny, nz);
+          points.push({ x, y, z, nx: n[0], ny: n[1], nz: n[2], color, bias });
+        }
+        function putLocal(
+          origin,
+          u,
+          v,
+          n,
+          lx,
+          ly,
+          lz,
+          nx,
+          ny,
+          nz,
+          color,
+          bias = 0,
+        ) {
+          point(
+            origin[0] + u[0] * lx + v[0] * ly + n[0] * lz,
+            origin[1] + u[1] * lx + v[1] * ly + n[1] * lz,
+            origin[2] + u[2] * lx + v[2] * ly + n[2] * lz,
+            u[0] * nx + v[0] * ny + n[0] * nz,
+            u[1] * nx + v[1] * ny + n[1] * nz,
+            u[2] * nx + v[2] * ny + n[2] * nz,
+            color,
+            bias,
+          );
+        }
+        function frame(axis) {
+          const a = norm(axis[0], axis[1], axis[2]);
+          let u = norm(a[2], 0, -a[0]);
+          if (Math.hypot(u[0], u[2]) < 0.01) u = [1, 0, 0];
+          const v = norm(
+            a[1] * u[2] - a[2] * u[1],
+            a[2] * u[0] - a[0] * u[2],
+            a[0] * u[1] - a[1] * u[0],
+          );
+          return [u, v, a];
+        }
+
+        // ── 3D geometry generators ─────────────────────────────────────────────────
+        // Each bloom is sampled as layered, curled petal surfaces in its own plane.
+        function rose(center, radius, variant) {
+          const axis = norm(center[0] * -0.13, 0.48, 0.88),
+            [u, v, n] = frame(axis),
+            origin = center;
+          const layers = [
+            { count: 5, base: 0.015, len: 0.27, w: 0.115, z: 0.005 },
+            { count: 7, base: 0.08, len: 0.3, w: 0.105, z: -0.012 },
+            { count: 9, base: 0.18, len: 0.28, w: 0.09, z: -0.026 },
+            { count: 11, base: 0.29, len: 0.24, w: 0.075, z: -0.04 },
+            { count: 13, base: 0.37, len: 0.18, w: 0.06, z: -0.052 },
+          ];
+          for (let L = 0; L < layers.length; L++) {
+            const layer = layers[L],
+              col = ROSE[Math.min(6, L + 1)];
+            for (let p = 0; p < layer.count; p++) {
+              const a = (TAU * p) / layer.count + variant * 0.37 + L * 0.32;
+              for (let i = 0; i <= 11; i++) {
+                const t = i / 11,
+                  r0 = (layer.base + layer.len * t) * radius;
+                const petalWidth =
+                  layer.w * radius * Math.pow(Math.sin(Math.PI * t), 0.72);
+                for (let j = -4; j <= 4; j++) {
+                  const s = j / 4,
+                    lateral = s * petalWidth;
+                  const lx = r0 * Math.cos(a) - lateral * Math.sin(a),
+                    ly = r0 * Math.sin(a) + lateral * Math.cos(a);
+                  const curl =
+                    0.038 * Math.sin(Math.PI * t) +
+                    0.065 * Math.pow(Math.max(0, (t - 0.72) / 0.28), 2) +
+                    0.018 * s * s;
+                  const lz = (layer.z + curl) * radius;
+                  const nx = 0.13 * Math.cos(a) + s * 0.22 * Math.sin(a),
+                    ny = 0.13 * Math.sin(a) - s * 0.22 * Math.cos(a),
+                    nz = 1;
+                  const color =
+                    L === 4 && t > 0.65 && Math.abs(s) < 0.55 ? ROSE[0] : col;
+                  putLocal(
+                    origin,
+                    u,
+                    v,
+                    n,
+                    lx,
+                    ly,
+                    lz,
+                    nx,
+                    ny,
+                    nz,
+                    color,
+                    Math.round((random() - 0.5) * 2),
+                  );
+                }
+              }
+            }
+          }
+          // Dark, tightly wound center spiral.
+          for (let i = 0; i < 115; i++) {
+            const t = i / 114,
+              a = t * TAU * 2.7 + variant,
+              r = (0.012 + 0.055 * t) * radius;
+            putLocal(
+              origin,
+              u,
+              v,
+              n,
+              r * Math.cos(a),
+              r * Math.sin(a),
+              0.045 * radius,
+              Math.cos(a) * 0.1,
+              Math.sin(a) * 0.1,
+              1,
+              ROSE[0],
+              1,
+            );
+          }
+        }
+
+        // Six recurved trumpet petals, with a warm throat and pollen-tipped stamens.
+        function lily(center, radius, variant) {
+          const axis = norm(center[0] * -0.1, 0.4, 0.92),
+            [u, v, n] = frame(axis),
+            origin = center;
+          for (let p = 0; p < 6; p++) {
+            const a = (TAU * p) / 6 + variant * 0.18;
+            for (let i = 0; i <= 35; i++) {
+              const t = i / 35,
+                reach = radius * (0.035 + 0.36 * t);
+              const width =
+                radius * 0.105 * Math.pow(Math.sin(Math.PI * t), 0.78);
+              const recurved =
+                t > 0.84 ? -0.035 * Math.pow((t - 0.84) / 0.16, 2) : 0;
+              for (let j = -5; j <= 5; j++) {
+                const s = j / 5,
+                  lateral = width * s;
+                const along = reach + recurved;
+                const lx = along * Math.cos(a) - lateral * Math.sin(a),
+                  ly = along * Math.sin(a) + lateral * Math.cos(a);
+                const lz =
+                  radius *
+                  (0.025 * Math.sin(Math.PI * t) + 0.022 * s * s - 0.006 * p);
+                const col =
+                  Math.abs(s) < 0.24
+                    ? t < 0.5
+                      ? LILY[10]
+                      : LILY[11]
+                    : Math.abs(s) > 0.78
+                      ? LILY[9]
+                      : LILY[7 + (p % 3)];
+                putLocal(
+                  origin,
+                  u,
+                  v,
+                  n,
+                  lx,
+                  ly,
+                  lz,
+                  0.16 * Math.cos(a) + s * 0.2 * Math.sin(a),
+                  0.16 * Math.sin(a) - s * 0.2 * Math.cos(a),
+                  1,
+                  col,
+                  Math.round((random() - 0.5) * 2),
+                );
+              }
+            }
+          }
+          for (let i = 0; i < 6; i++) {
+            const a = (i * TAU) / 6 + variant,
+              len = radius * (0.105 + (i % 2) * 0.025),
+              ex = Math.cos(a) * len,
+              ey = Math.sin(a) * len;
+            for (let s = 0; s <= 16; s++) {
+              const t = s / 16;
+              putLocal(
+                origin,
+                u,
+                v,
+                n,
+                ex * t,
+                ey * t,
+                radius * (0.05 + 0.045 * t),
+                Math.cos(a) * 0.15,
+                Math.sin(a) * 0.15,
+                1,
+                LILY[10],
+                1,
+              );
+            }
+            putLocal(
+              origin,
+              u,
+              v,
+              n,
+              ex,
+              ey,
+              radius * 0.095,
+              0,
+              0,
+              1,
+              LILY[11],
+              2,
+            );
+          }
+          for (let i = 0; i < 25; i++) {
+            const a = i * 2.4,
+              r = radius * (0.018 + (i % 5) * 0.009);
+            putLocal(
+              origin,
+              u,
+              v,
+              n,
+              Math.cos(a) * r,
+              Math.sin(a) * r,
+              radius * 0.06,
+              0,
+              0,
+              1,
+              i % 3 ? LILY[10] : LILY[12],
+              1,
+            );
+          }
+        }
+
+        // Curved stems are narrow point-cloud tubes that fan from each flower to the tie.
+        function stem(start, end, variant) {
+          const dx = end[0] - start[0],
+            dy = end[1] - start[1],
+            dz = end[2] - start[2];
+          for (let i = 0; i <= 44; i++) {
+            const t = i / 44,
+              bend =
+                Math.sin(Math.PI * t) *
+                (0.1 + variant * 0.004) *
+                (start[0] < 0 ? -1 : 1);
+            const x = start[0] + dx * t + bend,
+              y = start[1] + dy * t,
+              z = start[2] + dz * t + 0.035 * Math.sin(t * TAU + variant);
+            const tangent = norm(
+              dx + bend * Math.PI * Math.cos(Math.PI * t),
+              dy,
+              dz,
+            );
+            const a = norm(tangent[2], 0, -tangent[0]),
+              b = norm(
+                tangent[1] * a[2] - tangent[2] * a[1],
+                tangent[2] * a[0] - tangent[0] * a[2],
+                tangent[0] * a[1] - tangent[1] * a[0],
+              );
+            for (let q = 0; q < 5; q++) {
+              const ang = (TAU * q) / 5,
+                rr = 0.013,
+                ox = (a[0] * Math.cos(ang) + b[0] * Math.sin(ang)) * rr,
+                oy = (a[1] * Math.cos(ang) + b[1] * Math.sin(ang)) * rr,
+                oz = (a[2] * Math.cos(ang) + b[2] * Math.sin(ang)) * rr;
+              point(
+                x + ox,
+                y + oy,
+                z + oz,
+                ox,
+                oy,
+                oz,
+                GREEN[(q + i + variant) % GREEN.length],
+                0,
+              );
+            }
+          }
+        }
+
+        function leaf(start, length, angle, variant) {
+          const dx = Math.cos(angle),
+            dy = Math.sin(angle) * 0.76,
+            dz = variant % 2 ? -0.2 : 0.2,
+            d = norm(dx, dy, dz);
+          const side = norm(-d[1], d[0], 0);
+          for (let i = 0; i <= 25; i++) {
+            const t = i / 25,
+              width = length * 0.28 * Math.pow(Math.sin(Math.PI * t), 0.8);
+            for (let j = -4; j <= 4; j++) {
+              const s = j / 4,
+                x = start[0] + d[0] * length * t + side[0] * width * s,
+                y = start[1] + d[1] * length * t + side[1] * width * s,
+                z = start[2] + d[2] * length * t + side[2] * width * s;
+              point(
+                x,
+                y,
+                z,
+                side[0] * s * 0.35,
+                side[1] * s * 0.35,
+                0.8,
+                GREEN[Math.abs(s) < 0.2 ? 4 : Math.abs(s) > 0.7 ? 1 : 2],
+                Math.abs(s) < 0.2 ? 2 : 0,
+              );
+            }
+          }
+          for (let i = 0; i <= 25; i++) {
+            const t = i / 25;
+            point(
+              start[0] + d[0] * length * t,
+              start[1] + d[1] * length * t,
+              start[2] + d[2] * length * t,
+              0,
+              0,
+              1,
+              GREEN[4],
+              3,
+            );
+          }
+        }
+
+        function ribbon() {
+          const y = -0.79,
+            ringR = 0.075;
+          // The gathered wrap band.
+          for (let i = 0; i < 140; i++) {
+            const a = (TAU * i) / 140;
+            for (let j = -2; j <= 2; j++) {
+              const yy = y + j * 0.009;
+              point(
+                ringR * Math.cos(a),
+                yy,
+                ringR * Math.sin(a),
+                Math.cos(a),
+                0,
+                Math.sin(a),
+                RIBBON[1],
+                j === 0 ? 2 : 0,
+              );
+            }
+          }
+          // Two soft loops and tapered tails, facing the viewer.
+          for (let side of [-1, 1]) {
+            for (let i = 0; i < 76; i++) {
+              const a = (TAU * i) / 76,
+                x = side * (0.045 + 0.125 * (1 - Math.cos(a)) * 0.5),
+                yy = y + 0.045 * Math.sin(a),
+                z = 0.12 + 0.018 * Math.cos(a);
+              point(
+                x,
+                yy,
+                z,
+                side * 0.35,
+                Math.sin(a),
+                0.9,
+                RIBBON[i % 5 === 0 ? 2 : 1],
+                1,
+              );
+            }
+            for (let i = 0; i <= 32; i++) {
+              const t = i / 32;
+              point(
+                side * (0.045 + 0.12 * t),
+                y - 0.21 * t,
+                0.12 + 0.025 * Math.sin(t * 3),
+                side * 0.15,
+                -0.25,
+                0.9,
+                RIBBON[2],
+                Math.round(t * 2),
+              );
+            }
+          }
+          for (let i = 0; i < 30; i++) {
+            const a = (i * TAU) / 30;
+            point(
+              0.018 * Math.cos(a),
+              y + 0.012 * Math.sin(a),
+              0.145,
+              Math.cos(a),
+              Math.sin(a),
+              1,
+              RIBBON[2],
+              2,
+            );
+          }
+        }
+
+        function makeBouquet() {
+          points.length = 0;
+          randomState = 92741;
+          const flowers = FLOWER_LAYOUT.filter((f) => f.type === "rose")
+            .slice(0, CFG.roseCount)
+            .concat(
+              FLOWER_LAYOUT.filter((f) => f.type === "lily").slice(
+                0,
+                CFG.lilyCount,
+              ),
+            );
+          flowers.forEach((f, i) => {
+            if (f.type === "rose") rose(f.p, f.r, i);
+            else lily(f.p, f.r, i);
+            const end = [f.p[0] * 0.08, -0.86, f.p[2] * 0.1];
+            stem([f.p[0], f.p[1] - 0.11, f.p[2] - 0.025], end, i);
+            const t = 0.43 + (i % 3) * 0.08,
+              lx = f.p[0] * (1 - t) + end[0] * t,
+              ly = f.p[1] * (1 - t) - 0.02,
+              lz = f.p[2] * (1 - t);
+            if (i % 2 === 0)
+              leaf([lx, ly, lz], 0.32, f.p[0] < 0 ? 2.5 : 0.65, i);
+            if (i % 3 === 1)
+              leaf(
+                [lx + 0.03, ly - 0.08, lz - 0.02],
+                0.27,
+                f.p[0] < 0 ? 0.2 : 2.9,
+                i + 1,
+              );
+          });
+          // A few outward leaves finish the natural triangular silhouette.
+          leaf([-0.24, 0.25, -0.05], 0.38, 2.8, 1);
+          leaf([0.22, 0.24, -0.02], 0.39, 0.35, 2);
+          leaf([-0.42, 0.37, -0.13], 0.31, 3.4, 3);
+          leaf([0.43, 0.35, -0.1], 0.32, -0.35, 4);
+          // Tiny branched filler points in white and lavender around the blooms.
+          for (let b = 0; b < 23; b++) {
+            const bx = (random() - 0.5) * 1.55,
+              by = 0.28 + random() * 0.65,
+              bz = (random() - 0.5) * 0.42;
+            const stemLen = 0.12 + random() * 0.18;
+            for (let q = 0; q < 4; q++) {
+              const a = (q * TAU) / 4 + random() * 0.2,
+                x = bx + Math.cos(a) * stemLen,
+                y = by + Math.sin(a) * stemLen * 0.65,
+                z = bz + 0.06 * Math.sin(a * 2);
+              point(x, y, z, 0, 0.3, 1, q % 2 ? FILLER[1] : FILLER[0], q % 3);
+              for (let k = 0; k < 4; k++) {
+                const aa = (k * TAU) / 4,
+                  rr = 0.014;
+                point(
+                  x + Math.cos(aa) * rr,
+                  y + Math.sin(aa) * rr,
+                  z + 0.008,
+                  Math.cos(aa),
+                  Math.sin(aa),
+                  1,
+                  FILLER[(k + q) % 3],
+                  2,
+                );
+              }
+            }
+          }
+          ribbon();
+        }
+
+        // ── Projection and character-grid rasterizer ───────────────────────────────
+        function resize() {
+          const mobile = innerWidth < 650;
+          cols = mobile ? CFG.mobile.cols : CFG.desktop.cols;
+          rows = mobile ? CFG.mobile.rows : CFG.desktop.rows;
+          dpr = Math.min(devicePixelRatio || 1, 2);
+          canvas.width = Math.round(innerWidth * dpr);
+          canvas.height = Math.round(innerHeight * dpr);
+          canvas.style.width = innerWidth + "px";
+          canvas.style.height = innerHeight + "px";
+          const availableH = innerHeight - 80;
+          fontSize = Math.min(
+            mobile ? 13 : 16,
+            innerWidth / (cols * 0.62),
+            availableH / (rows * 1.13),
+          );
+          fontSize = Math.max(mobile ? 7 : 8, fontSize);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ctx.font = `${fontSize}px Menlo, Monaco, "SFMono-Regular", Consolas, monospace`;
+          cellW = ctx.measureText("M").width;
+          cellH = fontSize * 1.12;
+          gridLeft = (innerWidth - cols * cellW) / 2;
+          gridTop = (innerHeight - rows * cellH) / 2;
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          depthBuffer = new Float32Array(cols * rows);
+          charBuffer = new Uint16Array(cols * rows);
+          colorBuffer = new Uint16Array(cols * rows);
+          paletteCache = COLORS.map((_, ci) =>
+            Array.from({ length: 12 }, (_, si) => {
+              const intensity = 0.42 + si * 0.075,
+                rgb = hexRGB[ci];
+              return `rgb(${Math.round(rgb[0] * intensity)},${Math.round(rgb[1] * intensity)},${Math.round(rgb[2] * intensity)})`;
+            }),
+          );
+          title.textContent = `bouquet — ${cols} × ${rows}`;
+          initEffects();
+        }
+        function initEffects() {
+          hearts.length = 0;
+          sparkles.length = 0;
+          for (let i = 0; i < CFG.heartCount; i++)
+            hearts.push({
+              x: random() * (cols - 8) + 4,
+              y: random() * rows,
+              speed: 0.045 + random() * 0.09,
+              drift: random() * TAU,
+              phase: random() * TAU,
+              size: i % 5 === 0 ? 1.2 : 1,
+            });
+          for (let i = 0; i < CFG.sparkleCount; i++)
+            sparkles.push({
+              x: random() * (cols - 4) + 2,
+              y: random() * (rows - 8) + 4,
+              phase: random() * TAU,
+              speed: 0.4 + random() * 1.2,
+              char: ["*", "·", "+"][i % 3],
+            });
+        }
+        const light = norm(...CFG.light);
+        function render(now) {
+          requestAnimationFrame(render);
+          const dt = Math.min(0.04, (now - lastTime) / 1000 || 0);
+          lastTime = now;
+          elapsed += dt;
+          if (!dragging) angle += CFG.autoSpeed * dt;
+          ctx.clearRect(0, 0, innerWidth, innerHeight);
+          depthBuffer.fill(-1e9);
+          charBuffer.fill(32);
+          colorBuffer.fill(0);
+          const ca = Math.cos(angle + userYaw),
+            sa = Math.sin(angle + userYaw),
+            ct = Math.cos(CFG.tilt),
+            st = Math.sin(CFG.tilt);
+          const centerX = cols * 0.5,
+            centerY = rows * 0.48,
+            scale = (Math.min(cols * 0.42, rows * 0.78) / 1.95) * zoom;
+          const sx = scale * 1.72,
+            focal = CFG.focal;
+          for (let i = 0; i < points.length; i++) {
+            const p = points[i];
+            const xr = p.x * ca - p.z * sa,
+              zr = p.x * sa + p.z * ca;
+            const sway = Math.sin(elapsed * 0.72 + p.y * 1.7) * 0.014;
+            const yt = (p.y + sway) * ct - zr * st,
+              zt = (p.y + sway) * st + zr * ct;
+            const perspective = focal / (focal - zt);
+            const gx = centerX + xr * perspective * sx,
+              gy = centerY - yt * perspective * scale;
+            const col = Math.round(gx),
+              row = Math.round(gy);
+            if (col < 0 || col >= cols || row < 0 || row >= rows) continue;
+            const at = row * cols + col;
+            if (zt <= depthBuffer[at]) continue;
+            depthBuffer[at] = zt;
+            const nx = p.nx * ca - p.nz * sa,
+              nz = p.nx * sa + p.nz * ca;
+            const nY = p.ny * ct - nz * st,
+              nZ = p.ny * st + nz * ct;
+            const diffuse = Math.max(
+              0,
+              nx * light[0] + nY * light[1] + nZ * light[2],
+            );
+            const shade = clamp(Math.round(1 + diffuse * 8 + p.bias), 1, 11);
+            charBuffer[at] = CFG.ramp.charCodeAt(shade);
+            colorBuffer[at] = p.color * 12 + shade;
+          }
+          // Draw every occupied cell as an individually colored terminal character.
+          for (let i = 0; i < charBuffer.length; i++) {
+            const code = charBuffer[i];
+            if (code === 32) continue;
+            const col = i % cols,
+              row = (i / cols) | 0,
+              colorId = (colorBuffer[i] / 12) | 0,
+              shade = colorBuffer[i] % 12;
+            ctx.fillStyle = mono
+              ? `rgb(${150 + shade * 9},${150 + shade * 9},${150 + shade * 9})`
+              : paletteCache[colorId][shade];
+            ctx.fillText(
+              String.fromCharCode(code),
+              gridLeft + (col + 0.5) * cellW,
+              gridTop + (row + 0.5) * cellH,
+            );
+          }
+          drawEffects(dt);
+        }
+
+        // ── Hearts and twinkling particles ─────────────────────────────────────────
+        function drawEffects(dt) {
+          for (let i = 0; i < hearts.length; i++) {
+            const h = hearts[i];
+            h.y -= h.speed * (dt * 60);
+            h.x += Math.sin(elapsed * 0.7 + h.drift) * 0.008;
+            if (h.y < -1) {
+              h.y = rows + 1;
+              h.x = 3 + Math.random() * (cols - 6);
+            }
+            ctx.globalAlpha =
+              0.28 + 0.42 * (0.5 + 0.5 * Math.sin(elapsed * 1.2 + h.phase));
+            ctx.fillStyle = i % 3 === 0 ? "#ff718f" : "#f39ab4";
+            ctx.font = `${fontSize * h.size}px Menlo, Monaco, monospace`;
+            ctx.fillText(
+              "♥",
+              gridLeft + (h.x + 0.5) * cellW,
+              gridTop + (h.y + 0.5) * cellH,
+            );
+          }
+          for (let i = 0; i < sparkles.length; i++) {
+            const s = sparkles[i],
+              twinkle =
+                0.18 +
+                0.72 * (0.5 + 0.5 * Math.sin(elapsed * s.speed + s.phase));
+            ctx.globalAlpha = twinkle;
+            ctx.fillStyle = i % 3 === 0 ? "#fff0e8" : "#c9c0dc";
+            ctx.font = `${fontSize}px Menlo, Monaco, monospace`;
+            ctx.fillText(
+              s.char,
+              gridLeft + (s.x + 0.5) * cellW,
+              gridTop + (s.y + 0.5) * cellH,
+            );
+          }
+          ctx.globalAlpha = 1;
+        }
+
+        // ── Input: drag, pinch/wheel zoom, and color mode ───────────────────────────
+        function pointerDown(e) {
+          canvas.setPointerCapture(e.pointerId);
+          if (
+            e.pointerType === "touch" &&
+            canvas.hasPointerCapture(e.pointerId)
+          ) {
+            activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+            if (activePointers.size === 2) {
+              const a = [...activePointers.values()];
+              lastPinch = Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y);
+              dragging = false;
+              return;
+            }
+          }
+          dragging = true;
+          lastX = e.clientX;
+          lastY = e.clientY;
+        }
+        const activePointers = new Map();
+        function pointerMove(e) {
+          if (activePointers.has(e.pointerId))
+            activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+          if (activePointers.size >= 2) {
+            const a = [...activePointers.values()],
+              d = Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y);
+            if (lastPinch)
+              zoom = clamp(zoom + (d / lastPinch) * 0.018, 0.72, 1.42);
+            lastPinch = d;
+            return;
+          }
+          if (!dragging) return;
+          const dx = e.clientX - lastX,
+            dy = e.clientY - lastY;
+          userYaw += dx * 0.008;
+          CFG.tilt = clamp(CFG.tilt + dy * 0.002, -0.1, 0.62);
+          lastX = e.clientX;
+          lastY = e.clientY;
+        }
+        function pointerUp(e) {
+          activePointers.delete(e.pointerId);
+          if (activePointers.size < 2) lastPinch = 0;
+          dragging = false;
+        }
+        canvas.addEventListener("pointerdown", pointerDown);
+        canvas.addEventListener("pointermove", pointerMove);
+        canvas.addEventListener("pointerup", pointerUp);
+        canvas.addEventListener("pointercancel", pointerUp);
+        canvas.addEventListener(
+          "wheel",
+          (e) => {
+            e.preventDefault();
+            zoom = clamp(zoom * Math.exp(-e.deltaY * 0.001), 0.72, 1.42);
+          },
+          { passive: false },
+        );
+        colorToggle.addEventListener("click", () => {
+          mono = !mono;
+          colorToggle.innerHTML = mono ? "◌ &nbsp;Mono" : "◉ &nbsp;Color";
+          colorToggle.setAttribute(
+            "aria-label",
+            mono ? "Switch to color" : "Switch to monochrome",
+          );
+        });
+        addEventListener("resize", resize, { passive: true });
+
+        makeBouquet();
+        resize();
+        requestAnimationFrame(render);
+      })();
+    </script>
+  </body>
+</html>

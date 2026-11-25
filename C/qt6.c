@@ -1,10 +1,16 @@
 #include <stdio.h>
 
 int main() {
-    int counter = 0;
-    //update counter three time in a row by adding 1 each time!
-    counter = counter +1;
-    counter = counter +1;
-    counter = counter +1;
+    //receive student's age and grade, display both
+    int age;
+    char grade;
+
+    printf("enter age:  ");
+    scanf("%d", &age);
+    printf("enter grade:  ");
+    scanf(" %c", &grade);  //space before %c skips leftover newline
+
+    printf("age: %d\ngrade: %c\n", age, grade);
+
     return 0;
 }

@@ -1,13 +1,19 @@
 #include <stdio.h>
 
-
 int main() {
-    char grade_a = 'A';
-    char grade_b = 'B';
-    char grade_c ='C';
+    //asking the user to put 3 intgers using scanf
+    int num1, num2, num3;
+    printf("Enter three integers: ");
+    scanf("%d %d %d", &num1, &num2, &num3);
 
-    printf("%c",grade_a);
-    printf("%c",grade_b);
-    printf("%c",grade_c);
+    //! Calculate and display their sum, product, and average.
+    int sum = num1 + num2 + num3;
+    int product = num1 * num2 * num3;
+    float average = (float)sum /3;
+
+    //print the results
+    printf("sum: %d\n", sum);
+    printf("proudct: %d\n", product);
+    printf("average: %f\n", average);
     return 0;
 }

@@ -1,0 +1,1 @@
+ollama: ollama run deepseek-r1:7b

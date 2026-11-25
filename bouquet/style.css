@@ -1,0 +1,342 @@
+:root {
+  color-scheme: dark;
+  --bg: #171b25;
+  --ivory: #f0e8e2;
+  --muted: #85818e;
+  --pink: #f38ba9;
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+body {
+  background: var(--bg);
+  color: var(--ivory);
+  font-family: "Baskerville", "Palatino Linotype", Georgia, serif;
+  overflow-x: hidden;
+}
+button {
+  font: inherit;
+}
+.scene {
+  min-height: 100svh;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 16px 21px;
+  overflow: hidden;
+}
+.ambient {
+  position: absolute;
+  z-index: -2;
+  width: min(900px, 100vw);
+  height: 650px;
+  top: 42%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    ellipse,
+    rgba(114, 55, 88, 0.18),
+    rgba(49, 46, 70, 0.08) 42%,
+    transparent 72%
+  );
+  pointer-events: none;
+}
+.heading {
+  z-index: 1;
+  text-align: center;
+  margin: 0 0 -2px;
+}
+.eyebrow {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  color: #c78b9a;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.28em;
+  margin: 0 0 11px;
+}
+h1 {
+  font-size: clamp(26px, 3vw, 39px);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+  margin: 0;
+}
+h1 em {
+  color: #edb8c6;
+  font-weight: 400;
+}
+.rule {
+  display: block;
+  margin: 17px auto 0;
+  height: 1px;
+  width: 38px;
+  background: linear-gradient(90deg, transparent, #bd7e94, transparent);
+}
+.art-stage {
+  position: relative;
+  width: min(100%, 900px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 6px;
+}
+.art-glow {
+  position: absolute;
+  width: 56%;
+  height: 70%;
+  top: 13%;
+  left: 22%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse,
+    rgba(241, 111, 156, 0.085),
+    rgba(120, 73, 119, 0.045) 48%,
+    transparent 73%
+  );
+  filter: blur(14px);
+  transition:
+    opacity 0.7s,
+    transform 0.7s;
+  pointer-events: none;
+}
+.bouquet {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  width: max-content;
+  max-width: 100%;
+  overflow: visible;
+  white-space: pre;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: clamp(5.5px, 1.08vw, 10px);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: 0.035em;
+  font-variant-ligatures: none;
+  text-shadow: 0 0 9px currentColor;
+  transform-origin: 50% 65%;
+  transition:
+    transform 0.65s cubic-bezier(0.2, 0.8, 0.2, 1),
+    filter 0.65s;
+}
+.bouquet .row {
+  display: block;
+  height: 1.12em;
+  opacity: 0;
+  animation: reveal 0.45s ease forwards;
+}
+@keyframes reveal {
+  to {
+    opacity: 1;
+  }
+}
+.dedication {
+  color: #e6bdc8;
+  font-size: 18px;
+  letter-spacing: 0.025em;
+  margin: -3px 0 0;
+  z-index: 1;
+}
+.dedication span {
+  color: #ef809d;
+  font-size: 14px;
+  padding-left: 2px;
+  text-shadow: 0 0 12px #df5d87;
+}
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+  z-index: 2;
+}
+.controls button {
+  height: 34px;
+  padding: 0 13px;
+  border-radius: 3px;
+  border: 1px solid rgba(226, 193, 204, 0.16);
+  background: rgba(255, 255, 255, 0.025);
+  color: #c5bdc4;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.015em;
+  cursor: pointer;
+  transition:
+    color 0.2s,
+    background 0.2s,
+    border-color 0.2s,
+    transform 0.2s;
+}
+.controls button:hover {
+  color: #fff0f3;
+  border-color: rgba(239, 151, 176, 0.52);
+  background: rgba(218, 115, 151, 0.09);
+  transform: translateY(-1px);
+}
+.controls .primary {
+  background: rgba(202, 111, 143, 0.14);
+  color: #f0c5d0;
+  border-color: rgba(239, 151, 176, 0.28);
+}
+.controls .button-flower {
+  color: #ee9db4;
+  margin-right: 5px;
+}
+.controls .heart-button {
+  width: 34px;
+  padding: 0;
+  color: #ee8ca7;
+  font-size: 14px;
+}
+.shuffle-mark {
+  font-size: 14px;
+  margin-left: 4px;
+  color: #e29eb2;
+}
+footer {
+  font:
+    9px "SFMono-Regular",
+    Consolas,
+    "Liberation Mono",
+    monospace;
+  color: #706f7b;
+  letter-spacing: 0.12em;
+  margin-top: 20px;
+}
+.particles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: -1;
+  pointer-events: none;
+}
+.particle {
+  position: absolute;
+  bottom: -20px;
+  color: #e986a5;
+  font:
+    12px "SFMono-Regular",
+    Consolas,
+    "Liberation Mono",
+    monospace;
+  opacity: 0;
+  text-shadow: 0 0 10px currentColor;
+  animation: drift var(--duration, 9s) linear forwards;
+}
+@keyframes drift {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(0);
+  }
+  12% {
+    opacity: var(--alpha, 0.45);
+  }
+  88% {
+    opacity: var(--alpha, 0.45);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--drift, 20px), -105vh, 0) rotate(18deg);
+  }
+}
+.scene.blooming .bouquet {
+  transform: scale(1.035);
+  filter: brightness(1.35) saturate(1.18);
+}
+.scene.blooming .art-glow {
+  opacity: 1.8;
+  transform: scale(1.18);
+}
+.scene.sway .bouquet {
+  animation: sway 1.3s ease-in-out;
+}
+@keyframes sway {
+  25% {
+    transform: rotate(-0.7deg) scale(1.01);
+  }
+  70% {
+    transform: rotate(0.55deg) scale(1.015);
+  }
+}
+@media (min-width: 900px) and (min-height: 720px) {
+  .bouquet {
+    font-size: min(1.08vw, 10px);
+  }
+}
+@media (max-width: 600px) {
+  .scene {
+    justify-content: center;
+    padding: 26px 8px 18px;
+  }
+  .heading {
+    margin-bottom: 5px;
+  }
+  .eyebrow {
+    font-size: 9px;
+  }
+  h1 {
+    font-size: clamp(24px, 7vw, 32px);
+  }
+  .bouquet {
+    font-size: clamp(4.2px, 1.25vw, 7.5px);
+    letter-spacing: 0;
+    line-height: 1.1;
+  }
+  .dedication {
+    margin-top: 0;
+    font-size: 16px;
+  }
+  .controls {
+    margin-top: 15px;
+    gap: 6px;
+  }
+  .controls button {
+    padding: 0 9px;
+    font-size: 9px;
+    height: 32px;
+  }
+  .controls .heart-button {
+    width: 32px;
+    padding: 0;
+  }
+  footer {
+    margin-top: 16px;
+    font-size: 8px;
+  }
+}
+@media (max-height: 700px) {
+  .scene {
+    padding-top: 18px;
+    padding-bottom: 14px;
+  }
+  .eyebrow {
+    margin-bottom: 7px;
+  }
+  .rule {
+    margin-top: 11px;
+  }
+  .controls {
+    margin-top: 10px;
+  }
+  footer {
+    margin-top: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}

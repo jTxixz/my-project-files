@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#171b25" />
+    <title>A bouquet, just for you</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="scene" id="scene">
+      <div class="ambient" aria-hidden="true"></div>
+      <div class="particles" id="particles" aria-hidden="true"></div>
+      <header class="heading">
+        <p class="eyebrow">A little something</p>
+        <h1>A bouquet, <em>just for you</em></h1>
+        <span class="rule" aria-hidden="true"></span>
+      </header>
+
+      <section
+        class="art-stage"
+        aria-label="A hand-crafted ASCII bouquet of roses and lilies"
+      >
+        <div class="art-glow" aria-hidden="true"></div>
+        <pre
+          class="bouquet"
+          id="bouquet"
+          aria-label="Colorful ASCII roses, lilies, leaves and ribbon"
+        ></pre>
+        <!-- <p class="dedication">for you mama<span>♥</span></p> -->
+      </section>
+
+      <nav class="controls" aria-label="Bouquet controls">
+        <button class="primary" id="bloom">
+          <span class="button-flower">✳</span> Bloom again
+        </button>
+        <button class="heart-button" id="hearts" aria-label="Release hearts">
+          ♥
+        </button>
+        <button id="shuffle">
+          Shuffle bouquet <span class="shuffle-mark">↻</span>
+        </button>
+      </nav>
+      <footer>for you mama♥</footer>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>
