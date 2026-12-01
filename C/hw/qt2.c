@@ -8,21 +8,22 @@ int main() {
     scanf("%d%d%d", &num1,&num2,&num3);
 
     //! finding the largest and smallest of three of them without if statmnet!
-    //! logic: 
-    //? temp = num1 > num2 ? num1 : num2;
-    //? largest = temp > num3 ? temp : num3;
-    //? temp = num1 < num2 ? num1 : num2;
-    //? smallest = temp < num3 ? temp : num3;
+    //! logic: wihout using if statement or any loop
+    //? temp = num1 > num2  num1 : num2;
+    //? largest = temp > num3  temp : num3;
+    //? temp = num1 < num2  num1 : num2;
+    //? smallest = temp < num3  temp : num3;
     
     //code here
     int temp;
     int lagrest;
     int smallest;
-
-    temp = num1 > num2  num1  num2;
-    lagrest = temp > num3  temp  num3;
-    temp = num1 < num2  num1  num2;
-    smallest = temp < num3  temp  num3;
+    
+    //! without using if statement or any loop
+    temp = num1 > num2  num1 : num2;
+    lagrest = temp > num3  temp : num3;
+    temp = num1 < num2  num1 : num2;
+    smallest = temp < num3  temp : num3;
 
 
 
